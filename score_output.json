@@ -1,0 +1,30 @@
+{
+  "valid": true,
+  "length": 114688,
+  "sum": "57344",
+  "mass": {
+    "exact": "1",
+    "interval": [
+      "1.000000000000000000000000000000",
+      "1.000000000000000000000000000000"
+    ]
+  },
+  "height_min": "0",
+  "height_max": "999999999999999/1000000000000000",
+  "score": {
+    "exact": "21839952708730281895741814328464407/57344000000000000000000000000000000",
+    "interval": [
+      "0.380858550305703855603756527770",
+      "0.380858550305703855603756527771"
+    ]
+  },
+  "peak_shift_in_bins": 33792,
+  "constraints": {
+    "nonempty": true,
+    "finite_rational": true,
+    "box_0_1": true,
+    "exact_mass_1": true,
+    "both_shift_signs": true,
+    "zero_extension": true
+  }
+}
