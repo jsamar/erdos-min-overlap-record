@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this exact-rational certificate or verifier, please cite it as below."
+title: "Erdős Problem #36 (Minimum Overlap Constant C_1b): Exact-Rational N=37,632 Upper Bound Certificate (0.3808556354300093*)"
+authors:
+  - family-names: "Samar"
+    given-names: "J. P."
+date-released: 2026-11-27
+version: "1.0.0"
+repository-code: "https://github.com/jsamar/erdos-min-overlap-record"
+license: MIT
+keywords:
+  - erdos-problem-36
+  - minimum-overlap-problem
+  - optimization-constants
+  - exact-rational-certificate
+  - additive-combinatorics
+abstract: >-
+  Exact-rational N=37,632 step-function upper bound certificate and zero-float pure-Python
+  exact integer verifier for the Erdős minimum overlap constant C_1b (Erdős Problem #36),
+  proving C_1b <= 477745309083403621075297261602751 / 1254400000000000000000000000000000
+  = 0.38085563543000926425... (rounded up: 0.3808556354300093*), submitted as PR #429 on
+  teorth/optimizationproblems.
