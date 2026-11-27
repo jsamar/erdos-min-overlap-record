@@ -1,43 +1,33 @@
-# Erdős Minimum Overlap Constant ($C_{1b}$) — Verified Upper Bound Construction
+# Erdős Problem #36 (Minimum Overlap Constant $C_{1b}$) — Exact Rational Upper Bound Certificate
 
-**Author:** J. P. Samar (2026)  
-**Upper Bound:** $C_{1b} \le 0.380858550305703855603756527771\ldots$  
-**Exact Fraction:** `21839952708730281895741814328464407 / 57344000000000000000000000000000000`  
-**Steps ($N$):** `114,688` ($7 \times 2^{14}$) equal intervals on $[0, 2]$  
-**Construction SHA-256:** `065f868d2cb6a725c586be952fceb933ff1b58277b5a3c5bfff4f91ff654f16a`
+**Author:** J. P. Samar (`jsamar`)  
+**Date:** 2026-11-27
 
-## Summary
+## Latest Record Certificate (`c1b_37632/`, `N = 37,632`, `D = 10^15`)
 
-This repository contains an explicit, exact-rational 114,688-piece step function $h : [0, 2] \to [0, 1]$ with $\int_0^2 h(x)\,dx = 1$ establishing a tighter certified upper bound on Erdős's minimum overlap constant (Erdős Problem #36 / constant $C_{1b}$ in Terence Tao's [`teorth/optimizationproblems`](https://github.com/teorth/optimizationproblems) catalogue):
+- **Exact rational upper bound:**
+  $$C_{1b} \le \frac{477745309083403621075297261602751}{1254400000000000000000000000000000} = 0.38085563543000926425007753635423389\ldots$$
+- **Rounded up (16 digits):** `0.3808556354300093*`
+- **Resolution & denominator:** $N = 37{,}632$ equal cells on $[0, 2)$, exact integer heights $q_i \in [0, D]$ with $D = 10^{15}$ and exact mass $\sum_{i=0}^{N-1} q_i = \frac{N}{2} D$ ($\int_0^2 h(x)\,dx = 1$ identically).
+- **Peak shift:** $s = -\frac{4570}{18816} = -\frac{2285}{9408}$.
+- **SHA-256 (`c1b_37632/construction.json`):** `6774603bb6bfad95afab6b4b35c26acafa6fbccdfc0bd5c58513ca686eea2bb3`
+- **Improvements:**
+  - Strictly improves on merged `[A2026]` (`0.380858550316...`) by **$-2.915 \times 10^{-6}$**.
+  - Strictly improves on open PR #414 (`Hallllllll`, `0.380856012589...`) by **$-3.772 \times 10^{-7}$**.
+  - Strictly improves on open PR #419 (`willk30`, `0.38085563543005381796...`) by **$-4.455 \times 10^{-14}$** in 100% exact rational arithmetic.
 
-$$
-\sup_{t \in [-2, 2]} \int_{[0, 2] \cap [-t, 2-t]} h(x)\bigl(1 - h(x+t)\bigr)\,dx
-= \frac{21839952708730281895741814328464407}{57344000000000000000000000000000000}
-\approx 0.38085855030570385560\ldots
-$$
+### Method & Attribution
+Refines Will Kirschenman's `N = 18,816` certificate (`willk30`, PR #419 on `teorth/optimizationproblems`, which built on `Hallllllll` PR #414 and Atris Labs `[A2026]`) at doubled resolution $N = 37{,}632$ using an **Exact-$t$-Elimination Augmented Lagrangian + Non-Monotone Birgin–Martínez–Raydan Spectral Projected Gradient** solver in FP64 on GPU, followed by exact mass-preserving largest-remainder integer rounding over $D = 10^{15}$.
 
-This improves upon the previous record of $0.38085855031642856010\ldots$ by Atris Labs [A2026] (which itself refined the 3,584-step CodexProLong construction [EA2026]) by $-1.0725 \times 10^{-11}$.
-
-## Method
-
-Refined from the public 114,688-step Atris Labs construction [A2026] using an exact subspace cutting-plane sequential linear programming (SLP) solver (`HiGHS` dual simplex) over sliding fine windows, random global free subsets, and mirror-symmetric cell pairs with exact all-shift $O(N \log N)$ FFT quadratic ray-search, followed by exact mass-preserving rationalization over common denominator $D = 10^{15}$.
-
-## Independent Verification
-
-Run the standalone, zero-dependency pure-Python exact-integer verifier (uses Kronecker substitution for exact arbitrary-precision integer convolution — zero floating-point arithmetic):
-
+### Independent Zero-Float Verification (< 1 second)
 ```bash
-python3 verify.py construction.json
+cd c1b_37632
+sha256sum -c SHA256SUMS
+python3 verify.py construction.json --negative-controls
 ```
+`verify.py` uses **zero floating-point arithmetic**: it verifies $0 \le q_i \le D$, exact mass $\sum q_i = ND/2$, exact all-shift convolution via byte-aligned Kronecker arbitrary-precision integer multiplication, the exact global conservation identity $\sum_m T_m = (ND/2)^2$, an independent $O(N)$ direct integer sum at the maximizing shift, and 3 negative-control tampering checks.
 
-It independently verifies:
-- `length == 114688`
-- `0 <= h_i <= 1` for every interval
-- Exact total mass $\int_0^2 h(x)\,dx = 1$
-- Exact rational maximum over all $2N - 1 = 229{,}375$ positive and negative grid shifts (with zero extension outside $[0, 2]$).
+---
 
-## Attribution & References
-
-- **[A2026]** Atris Labs, *Record constructions for open math constants, with exact scorers*, 2026 (`atrislabs/records`, commit `1fa857a021dd`).
-- **[EA2026]** CodexProLong, EinsteinArena leaderboard for Erdős minimum overlap problem, 2026.
-- **[H2016]** J. K. Haugland, *The minimum overlap problem revisited*, arXiv:1609.08000, 2016.
+## Archived Earlier Certificate (Root Directory, `N = 114,688`)
+The root directory retains our earlier `[A2026]` refinement (`0.38085855030570385560...`, $N = 114{,}688$, referenced in closed PR #416) for provenance.
