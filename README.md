@@ -2,23 +2,23 @@
 
 **Author:** J. P. Samar (`jsamar`)  
 **Date:** 2026-11-28  
-**Proven Double-Crown Window:** $0.380627002529^* \le C_{1b} \le 0.3808556354299993^*$  
-**Certified Gap:** $G = U - L = 0.0002286329$ (`0.0600%`)
+**Proven Double-Crown Window:** $0.380627384971^* \le C_{1b} \le 0.3808556354299993^*$  
+**Certified Gap:** $G = U - L = 0.0002282505$ (`0.0599%`)
 
 ---
 
-## 1. Latest Lower Bound Certificate (`c1b_lower_n340_tri/`, Leaf 0 `n = 340` + 554 3-Point Metric Triangle Cuts)
-- **Certified global lower bound (strict 12-dec floor):** **`0.380627002529*`** *(first certified lower bound past `0.380627`)*
-- **Strict 16-dec floor:** `0.3806270025299964`
-- **SHA-256 (`c1b_lower_n340_tri/cert_global_tri_n340.json`):** `6eb2e64735f976b7...` (full hash in `c1b_lower_n340_tri/SHA256SUMS`)
-- **Method & Attribution (`CC-BY-4.0`):** Strengthens the sole global-limiter Leaf 0 (`[0.000, 0.0015]`) of the 17-leaf 1D Bessel random-offset exact-$u$ SDP framework (Sonny, PR #430, Zenodo `10.5281/zenodo.24592093`, `CC-BY-4.0`) with **554 exact multilinear 3-point Metric Triangle Inequality cuts** ($s_{ij}\tilde{u}_i\tilde{u}_j + s_{jk}\tilde{u}_j\tilde{u}_k + s_{ik}\tilde{u}_i\tilde{u}_k \ge -1$ for $1 \le i < j < k \le n-1$ and $s_{ij}s_{jk}s_{ik} = +1$, valid for ALL measurable $f: [-1,1] \to [0,1]$ since multilinear minima on $[-1,1]^3$ occur at corners $\{-1,+1\}^3$) at $n = 340$ (full unrestricted $343 \times 343$ PSD matrix $M_0 \succ 0$ solved via symmetry-reduced `CVXOPT` on 72-core NVIDIA Grace Hopper), paired with Leaves `1..16` (`[0.0015, 1.000]`, reused verbatim under `CC-BY-4.0` from PR #430).
-- **Improvements:** $+7.257 \times 10^{-7}$ over our own $n = 400$ 1D Bessel record (`0.3806262768556953`), $+3.600 \times 10^{-6}$ over PR #430 (`0.3806234027168730`), $+3.571 \times 10^{-5}$ over PR #420, $+1.622 \times 10^{-3}$ over merged `[W2022]`.
+## 1. Latest Lower Bound Certificate (`c1b_lower_n400_tri/`, Leaf 0 `n = 400` + 527 3-Point Metric Triangle Cuts)
+- **Certified global lower bound (strict 12-dec floor):** **`0.380627384971*`**
+- **Strict 16-dec floor:** `0.3806273849719691`
+- **SHA-256 (`c1b_lower_n400_tri/cert_global_tri_n400.json`):** `834d0dc7624dc5a0...` (full hash in `c1b_lower_n400_tri/SHA256SUMS`)
+- **Method & Attribution (`CC-BY-4.0`):** Strengthens the sole global-limiter Leaf 0 (`[0.000, 0.0015]`) of the 17-leaf 1D Bessel random-offset exact-$u$ SDP framework (Sonny, PR #430, Zenodo `10.5281/zenodo.24592093`, `CC-BY-4.0`) with **527 exact multilinear 3-point Metric Triangle Inequality cuts** ($s_{ij}\tilde{u}_i\tilde{u}_j + s_{jk}\tilde{u}_j\tilde{u}_k + s_{ik}\tilde{u}_i\tilde{u}_k \ge -1$ for $1 \le i < j < k \le n-1$ and $s_{ij}s_{jk}s_{ik} = +1$, valid for ALL measurable $f: [-1,1] \to [0,1]$ since multilinear minima on $[-1,1]^3$ occur at corners $\{-1,+1\}^3$) at $n = 400$ (full unrestricted $403 \times 403$ PSD matrix $M_0 \succ 0$ solved via symmetry-reduced `CVXOPT` on 72-core NVIDIA Grace Hopper), paired with Leaves `1..16` (`[0.0015, 1.000]`, reused verbatim under `CC-BY-4.0` from PR #430).
+- **Improvements:** $+3.824 \times 10^{-7}$ over our $n = 340$ Triangle-SDP record (`0.3806270025299964`), $+1.108 \times 10^{-6}$ over our $n = 400$ 1D Bessel record (`0.3806262768556953`), $+3.982 \times 10^{-6}$ over PR #430 (`0.3806234027168730`), $+1.622 \times 10^{-3}$ over merged `[W2022]`.
 
-### Independent Zero-Float Verification (< 2 seconds)
+### Independent Zero-Float Verification (< 2.2 seconds)
 ```bash
-cd c1b_lower_n340_tri
+cd c1b_lower_n400_tri
 sha256sum -c SHA256SUMS
-python3 verify_lower.py cert_global_tri_n340.json --negative-controls
+python3 verify_lower.py cert_global_tri_n400.json --negative-controls
 ```
 `verify_lower.py` uses **zero floating-point arithmetic** and zero third-party packages (Python 3 stdlib only): it checks every triangle cut's interior index bounds, sign product $+1$, and non-negative weight, proves $M_\ell \succ 0$ on all 17 leaves via exact integer Cholesky-Gershgorin, verifies gap-free `[0, 1]` rational tiling, and passes 5 planted negative controls (inflated bound, non-PD tampering, invalid sign product $-1$, illegal boundary index $i=0$, and negative cut weight).
 
