@@ -1,9 +1,28 @@
-# Erdős Problem #36 (Minimum Overlap Constant $C_{1b}$) — Exact Rational Upper Bound Certificate
+# Erdős Problem #36 (Minimum Overlap Constant $C_{1b}$) — Double Crown Exact Certificates
 
 **Author:** J. P. Samar (`jsamar`)  
-**Date:** 2026-11-27
+**Date:** 2026-11-27  
+**Proven Double-Crown Window:** $0.380626276855^* \le C_{1b} \le 0.3808556354300093^*$
 
-## Latest Record Certificate (`c1b_37632/`, `N = 37,632`, `D = 10^15`)
+---
+
+## 1. Latest Lower Bound Certificate (`c1b_lower_n400/`, Leaf 0 `n = 400`)
+- **Certified global lower bound (strict 12-dec floor):** **`0.380626276855*`**
+- **Strict 16-dec floor:** `0.3806262768556953`
+- **SHA-256 (`c1b_lower_n400/cert_global_1d_bessel_n400.json`):** `0de35b5dcc52c909a5bc0d354c799155cf1315b5c797b790adfaf25a23359a4f`
+- **Method & Attribution (`CC-BY-4.0`):** Scales the sole global-limiter Leaf 0 (`[0.000, 0.0015]`) of the 17-leaf 1D Bessel random-offset exact-$u$ SDP framework (Sonny, PR #430, Zenodo `10.5281/zenodo.24592093`, `CC-BY-4.0`) from $n = 220$ to $n = 400$ (full unrestricted $403 \times 403$ PSD matrix $M_0 \succ 0$ solved via symmetry-reduced `CVXOPT` on 72-core NVIDIA Grace Hopper + minimum-cost HiGHS diagonal repair LP), paired with Leaves `1..16` (`[0.0015, 1.000]`, reused verbatim under `CC-BY-4.0` from PR #430).
+- **Improvements:** $+2.874 \times 10^{-6}$ over PR #430 (`0.3806234027168730`), $+3.499 \times 10^{-5}$ over PR #420, $+1.621 \times 10^{-3}$ over merged `[W2022]`.
+
+### Independent Zero-Float Verification (< 2 seconds)
+```bash
+cd c1b_lower_n400
+sha256sum -c SHA256SUMS
+python3 verify_lower.py cert_global_1d_bessel_n400.json --negative-controls
+```
+
+---
+
+## 2. Latest Upper Bound Certificate (`c1b_37632/`, `N = 37,632`, `D = 10^15`)
 
 - **Exact rational upper bound:**
   $$C_{1b} \le \frac{477745309083403621075297261602751}{1254400000000000000000000000000000} = 0.38085563543000926425007753635423389\ldots$$
